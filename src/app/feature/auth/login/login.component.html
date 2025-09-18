@@ -1,0 +1,24 @@
+<div class="center-wrapper">
+<div class="login-container">
+  <h2>Login</h2>
+  <form [formGroup]="loginForm" (ngSubmit)="authenticateUser()">
+    <p class="invalid">{{ error }}</p>
+
+    <input
+      type="text"
+      placeholder="Username"
+      [formControlName]="'username'"
+      required
+    />
+
+    <input
+      type="password"
+      placeholder="Password"
+      [formControlName]="'password'"
+      required
+    />
+
+    <button type="submit">Login</button>
+  </form>
+</div>
+</div>

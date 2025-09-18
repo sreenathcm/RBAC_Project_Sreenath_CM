@@ -1,0 +1,31 @@
+<main class="content">
+  <h5>
+    Welcome, <span>{{ currentUserName }}!</span>
+  </h5>
+  <div class="cards">
+    <div class="card" style="background-color: #d3e7dc">
+      Total Admin Users
+      <div>{{ totalCountofAdmin }}</div>
+    </div>
+    <div class="card" style="background-color: #fff9e5">
+      Total Users
+      <div>{{ totalCountofUser }}</div>
+    </div>
+  </div>
+ <div class="cards">
+  <div class="card-chart">
+    <h3 class="card-heading">User Distribution</h3>
+    <canvas
+      baseChart
+      [type]="'pie'"
+      [datasets]="pieChartDatasets"
+      [labels]="pieChartLabels"
+      [options]="pieChartOptions"
+      [plugins]="pieChartPlugins"
+      [legend]="pieChartLegend"
+    >
+    </canvas>
+  </div>
+</div>
+
+</main>

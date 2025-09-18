@@ -1,0 +1,191 @@
+<!-- <div class="row">
+  <div class="col">
+  
+  </div>
+  <div class="col">
+    <p-button (onClick)="showDialog()" label="Show" />
+  </div>
+</div> -->
+<div class="top-section">
+  <ul>
+    <li>
+      <h3>User List</h3>
+    </li>
+    <li><p-button (onClick)="showDialog()" label="Add" /></li>
+  </ul>
+</div>
+<mat-table #table [dataSource]="dataSource">
+  <ng-container matColumnDef="no">
+    <mat-header-cell *matHeaderCellDef> No </mat-header-cell>
+    <mat-cell *matCellDef="let element; let i = index"> {{ i + 1 }} </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="firsName">
+    <mat-header-cell *matHeaderCellDef> First Name </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.firstName }} </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="middleName">
+    <mat-header-cell *matHeaderCellDef> Middle Name </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.middleName }} </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="lastName">
+    <mat-header-cell *matHeaderCellDef> Last Name </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.lastName }} </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="email">
+    <mat-header-cell *matHeaderCellDef> Email </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.email }} </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="role">
+    <mat-header-cell *matHeaderCellDef> Role </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.role }} </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="edit">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>Edit</mat-header-cell>
+    <mat-cell *matCellDef="let element">
+      <button
+        type="button"
+        class="btn btn-sm btn-success"
+        (click)="editUserDetails(element)"
+      >
+        <i class="fas fa-edit"></i>
+      </button>
+    </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="delete">
+    <mat-header-cell *matHeaderCellDef mat-sort-header>Delete</mat-header-cell>
+    <mat-cell *matCellDef="let element">
+      <button
+        type="button"
+        class="btn btn-sm btn-danger"
+        (click)="deleteUser(element.id)"
+      >
+        <i class="fas fa-trash-alt"></i>
+      </button>
+    </mat-cell>
+  </ng-container>
+
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+</mat-table>
+
+<div class="card flex justify-content-center">
+  <p-dialog
+    header="Edit Profile"
+    [modal]="true"
+    [(visible)]="visible"
+    [style]="{ width: '35rem' }"
+    (onHide)="closePopup()"
+  >
+    <form [formGroup]="userForm">
+      <span class="p-text-secondary block mb-5">Update your information.</span>
+      <div class="flex flex-column gap-3">
+        <div class="flex align-items-center gap-3">
+          <label for="firstName" class="font-semibold w-6rem">First Name</label>
+          <input
+            pInputText
+            id="firstName"
+            class="flex-auto"
+            formControlName="firstName"
+          />
+        </div>
+
+        <div class="flex align-items-center gap-3">
+          <label for="middleName" class="font-semibold w-6rem"
+            >Middle Name</label
+          >
+          <input
+            pInputText
+            id="middleName"
+            class="flex-auto"
+            formControlName="middleName"
+          />
+        </div>
+
+        <div class="flex align-items-center gap-3">
+          <label for="lastName" class="font-semibold w-6rem">Last Name</label>
+          <input
+            pInputText
+            id="lastName"
+            class="flex-auto"
+            formControlName="lastName"
+          />
+        </div>
+
+        <div class="flex align-items-center gap-3">
+          <label for="email" class="font-semibold w-6rem">Email</label>
+          <input
+            pInputText
+            id="email"
+            class="flex-auto"
+            formControlName="email"
+          />
+        </div>
+
+        <div class="flex align-items-center gap-3">
+          <label for="phoneNumber" class="font-semibold w-6rem"
+            >Phone Number</label
+          >
+          <input
+            pInputText
+            id="phoneNumber"
+            class="flex-auto"
+            formControlName="phoneNumber"
+          />
+        </div>
+
+        <div class="flex align-items-center gap-3">
+          <label for="profilePictureUrl" class="font-semibold w-6rem"
+            >Profile Picture URL</label
+          >
+          <input
+            pInputText
+            id="profilePictureUrl"
+            class="flex-auto"
+            formControlName="profilePictureUrl"
+          />
+        </div>
+
+        <div class="flex align-items-center gap-3">
+          <label for="username" class="font-semibold w-6rem">Username</label>
+          <input
+            pInputText
+            id="username"
+            class="flex-auto"
+            formControlName="username"
+          />
+        </div>
+        <div class="flex align-items-center gap-3">
+          <label for="username" class="font-semibold w-6rem">Password</label>
+          <input
+            pInputText
+            id="username"
+            class="flex-auto"
+            formControlName="password"
+          />
+        </div>
+
+        <div class="flex align-items-center gap-3">
+          <label for="role" class="font-semibold w-6rem">Role</label>
+          <!-- <input pInputText id="role" class="flex-auto" formControlName="role" /> -->
+          <select class="flex-auto" formControlName="role">
+            <option value="">Select</option>
+            <option value="Admin">Admin</option>
+            <option value="User">User</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex justify-content-end gap-2 mt-5">
+        <p-button
+          label="Cancel"
+          severity="secondary"
+          (onClick)="visible = false"
+        />
+        <p-button label="Save" (onClick)="onSubmit()" />
+      </div>
+    </form>
+  </p-dialog>
+</div>

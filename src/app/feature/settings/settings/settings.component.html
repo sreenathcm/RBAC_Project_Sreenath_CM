@@ -1,0 +1,129 @@
+<div class="top-section">
+  <ul>
+    <li>
+      <h3>Settings</h3>
+    </li>
+    <!-- <li><p-button (onClick)="showDialog()" label="Add" /></li> -->
+  </ul>
+</div>
+<mat-table #table [dataSource]="dataSource">
+  <ng-container matColumnDef="no">
+    <mat-header-cell *matHeaderCellDef> No </mat-header-cell>
+    <mat-cell *matCellDef="let element; let i = index"> {{ i + 1 }} </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="firsName">
+    <mat-header-cell *matHeaderCellDef> First Name </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.firstName }} </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="middleName">
+    <mat-header-cell *matHeaderCellDef> Middle Name </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.middleName }} </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="lastName">
+    <mat-header-cell *matHeaderCellDef> Last Name </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.lastName }} </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="email">
+    <mat-header-cell *matHeaderCellDef> Email </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.email }} </mat-cell>
+  </ng-container>
+
+  <ng-container matColumnDef="role">
+    <mat-header-cell *matHeaderCellDef> Role </mat-header-cell>
+    <mat-cell *matCellDef="let element"> {{ element.role }} </mat-cell>
+  </ng-container>
+  <ng-container matColumnDef="access">
+    <mat-header-cell *matHeaderCellDef mat-sort-header
+      >Assign Access</mat-header-cell
+    >
+    <mat-cell *matCellDef="let element">
+      <button
+        type="button"
+        class="btn btn-sm btn-success"
+        (click)="setUserAccess(element)"
+      >
+        <i class="fas fa-edit"></i>
+      </button>
+    </mat-cell>
+  </ng-container>
+
+  <mat-header-row *matHeaderRowDef="displayedColumns"></mat-header-row>
+  <mat-row *matRowDef="let row; columns: displayedColumns"></mat-row>
+</mat-table>
+<p-dialog
+  header="User Permissions Settings"
+  [(visible)]="visible"
+  [modal]="true"
+  [style]="{ width: '30rem' }"
+>
+  <div class="permissions-list">
+    <p>Select which fields the user can update:</p>
+
+    <div class="field-item">
+      <input
+        type="checkbox"
+        [(ngModel)]="permissions.firstName"
+        name="firstName"
+      />
+      <label>First Name</label>
+    </div>
+    <div class="field-item">
+      <input
+        type="checkbox"
+        [(ngModel)]="permissions.middleName"
+        name="middleName"
+      />
+      <label>Middle Name</label>
+    </div>
+    <div class="field-item">
+      <input
+        type="checkbox"
+        [(ngModel)]="permissions.lastName"
+        name="lastName"
+      />
+      <label>Last Name</label>
+    </div>
+    <div class="field-item">
+      <input type="checkbox" [(ngModel)]="permissions.email" name="email" />
+      <label>Email Address</label>
+    </div>
+    <div class="field-item">
+      <input type="checkbox" [(ngModel)]="permissions.phone" name="phone" />
+      <label>Phone Number</label>
+    </div>
+    <div class="field-item">
+      <input
+        type="checkbox"
+        [(ngModel)]="permissions.profilePicture"
+        name="profilePicture"
+      />
+      <label>Profile Picture URL</label>
+    </div>
+    <div class="field-item">
+      <input
+        type="checkbox"
+        [(ngModel)]="permissions.username"
+        name="username"
+      />
+      <label>Username</label>
+    </div>
+    <div class="field-item">
+      <input
+        type="checkbox"
+        [(ngModel)]="permissions.password"
+        name="password"
+      />
+      <label>Password</label>
+    </div>
+    <div class="field-item">
+      <input type="checkbox" [(ngModel)]="permissions.role" name="password" />
+      <label>Role</label>
+    </div>
+  </div>
+
+  <ng-template pTemplate="footer">
+    <p-button label="Cancel" severity="secondary" (onClick)="closeDialog()" />
+    <p-button label="Save" (onClick)="savePermissions()" />
+  </ng-template>
+</p-dialog>

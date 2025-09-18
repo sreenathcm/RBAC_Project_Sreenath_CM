@@ -1,0 +1,19 @@
+  <div class="navbar">
+    <h1>User Management</h1>
+    <div class="nav-links">
+      <a [routerLink]="['/dashboard']" routerLinkActive="nav-active">Home</a>
+      <a [routerLink]="['/profile']" routerLinkActive="nav-active"*ngIf="isAdmin || isUser">Profile</a>
+      <a (click)="logout()">Logout</a>
+      <a > <span class="user-avatar">{{userName | uppercase }}</span></a>
+    </div>
+  </div>
+  <div class="layout">
+    <div class="sidebar">
+      <a [routerLink]="['/dashboard']" routerLinkActive="active" >Dashboard</a>
+      <a [routerLink]="['/users']" routerLinkActive="active"  *ngIf="isAdmin">Users</a>
+      <a [routerLink]="['/settings']" routerLinkActive="active"  *ngIf="isAdmin">Settings</a>
+    </div>
+    <div class="content">
+         <router-outlet></router-outlet>
+    </div>
+  </div>
