@@ -49,9 +49,9 @@ export class SettingsComponent {
   private getAllUsersList() {
     const saved = localStorage.getItem('USER_PERMISSION');
     if (saved) {
-      this.userList = JSON.parse(saved);
+      this.userList = JSON.parse(saved).filter((x: any) => x.role != 'Admin');
     } else {
-      this.userList = this.users;
+      this.userList = this.users.filter((x: any) => x.role != 'Admin');
     }
     this.dataSource = this.userList;
   }

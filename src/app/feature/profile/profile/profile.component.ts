@@ -52,7 +52,18 @@ export class ProfileComponent {
     } else {
       this.userDetails = usrDtls;
     }
-
+    if (this.userRole == 'Admin') {
+      debugger
+      this.firstName = false;
+      this.middleName = false;
+      this.lastName = false;
+      this.email = false;
+      this.phone = false;
+      this.profilePicture = false;
+      this.username = false;
+      this.role = false;
+      this.password = false;
+    }
     this.userModel = {
       id: this.userDetails.id,
       firstName: this.userDetails.firstName,
@@ -70,28 +81,28 @@ export class ProfileComponent {
 
   private setUserAccessPrevilage() {
     if (this.userDetails) {
-      if (this.userDetails.permissions.email) {
+      if (this.userDetails.permissions?.email) {
         this.email = false;
       }
-      if (this.userDetails.permissions.firstName) {
+      if (this.userDetails.permissions?.firstName) {
         this.firstName = false;
       }
-      if (this.userDetails.permissions.middleName) {
+      if (this.userDetails.permissions?.middleName) {
         this.middleName = false;
       }
-      if (this.userDetails.permissions.lastName) {
+      if (this.userDetails.permissions?.lastName) {
         this.lastName = false;
       }
-      if (this.userDetails.permissions.phone) {
+      if (this.userDetails.permissions?.phone) {
         this.phone = false;
       }
-      if (this.userDetails.permissions.profilePicture) {
+      if (this.userDetails.permissions?.profilePicture) {
         this.profilePicture = false;
       }
-      if (this.userDetails.permissions.username) {
+      if (this.userDetails.permissions?.username) {
         this.username = false;
       }
-      if (this.userDetails.permissions.password) {
+      if (this.userDetails.permissions?.password) {
         this.password = false;
       }
     }
